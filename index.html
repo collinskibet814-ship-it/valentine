@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💘</title>
+
+  <style>
+    :root{
+      --bg1:#0b0b14;
+      --bg2:#1a0b1d;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --accent:#ff4d8d;
+      --accent2:#ffb3c8;
+      --good:#2ee59d;
+      --shadow: 0 20px 70px rgba(0,0,0,0.55);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(255,77,141,0.25), transparent 55%),
+        radial-gradient(700px 500px at 90% 20%, rgba(255,179,200,0.18), transparent 60%),
+        radial-gradient(900px 700px at 50% 100%, rgba(140,61,255,0.18), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:min(1040px, 100%);
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:18px;
+    }
+    @media (max-width: 880px){
+      .wrap{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero{
+      padding:22px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius: 999px;
+      background: rgba(255,77,141,0.12);
+      border: 1px solid rgba(255,77,141,0.25);
+      font-size: 13px;
+      color: var(--accent2);
+      letter-spacing: 0.2px;
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height:1.05;
+    }
+
+    .subtitle{
+      margin:0 0 12px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height:1.6;
+      max-width: 70ch;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,0.10);
+      margin:14px 0;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      padding:0 22px 22px 22px;
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns: repeat(2, 1fr)}
+    }
+
+    .pic{
+      aspect-ratio: 1/1;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      overflow:hidden;
+    }
+    .pic img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .mini{
+      padding:16px;
+      border-radius: 18px;
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .mini h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      letter-spacing:0.2px;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      margin-top: 10px;
+    }
+
+    .timebox{
+      background: rgba(0,0,0,0.20);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding:12px 10px;
+      text-align:center;
+    }
+
+    .num{
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .lbl{
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reasons{
+      margin:0;
+      padding-left:18px;
+      color: rgba(255,255,255,0.90);
+      line-height:1.7;
+      font-size: 14.8px;
+    }
+
+    .question{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .bigQ{
+      font-size: 18px;
+      line-height:1.35;
+      margin:0;
+    }
+
+    .btnrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:0;
+      border-radius: 999px;
+      padding:12px 16px;
+      font-weight: 700;
+      cursor:pointer;
+      transition: transform .08s ease, opacity .2s ease, background .2s ease;
+      font-size: 15.5px;
+    }
+    button:active{transform: scale(0.98)}
+
+    .yes{
+      background: linear-gradient(135deg, var(--good), #7dffcf);
+      color: #072016;
+    }
+    .no{
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text);
+      position: relative;
+    }
+
+    .small{
+      margin:0;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height:1.5;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,0.62);
+      padding:20px;
+      z-index: 50;
+    }
+    .modal.show{display:grid}
+
+    .modalCard{
+      width:min(620px, 100%);
+      border-radius: 22px;
+      background: rgba(20, 10, 25, 0.92);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .modalCard:before{
+      content:"";
+      position:absolute;
+      inset:-120px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,77,141,0.28), transparent 60%),
+        radial-gradient(circle at 70% 20%, rgba(140,61,255,0.25), transparent 60%),
+        radial-gradient(circle at 60% 80%, rgba(46,229,157,0.18), transparent 55%);
+      filter: blur(2px);
+      z-index:0;
+    }
+    .modalInner{ position:relative; z-index:1; }
+
+    .close{
+      position:absolute;
+      top:10px;
+      right:10px;
+      background: rgba(255,255,255,0.10);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.16);
+      width:36px;
+      height:36px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      z-index: 2;
+    }
+
+    .big{
+      margin: 10px 0 8px;
+      font-size: 28px;
+      line-height:1.15;
+    }
+    .msg{
+      margin:0;
+      color: rgba(255,255,255,0.85);
+      font-size: 15.5px;
+      line-height:1.7;
+    }
+
+    .confetti{
+      font-size: 22px;
+      margin-top: 12px;
+      user-select:none;
+      line-height:1.7;
+    }
+
+    .dateCard{
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(46,229,157,0.12);
+      border: 1px solid rgba(46,229,157,0.22);
+    }
+    .dateCard h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .dateCard p{
+      margin: 0;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.6;
+      font-size: 14.6px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <!-- LEFT: Main card -->
+    <section class="card">
+      <div class="hero">
+        <div class="tag">💌 A little website, just for you</div>
+        <h1 id="headline">Bilha, will you be my Valentine? 💘</h1>
+
+        <p class="subtitle" id="subtext">
+          I wanted to do something different. Not loud. Not forced.
+          Just something that feels like us.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="subtitle">
+          I’m proud of you. I see your effort, your patience, and the way you keep going even when it’s tiring.
+          Loving you feels calm and real, and I don’t take that for granted.
+        </p>
+
+        <p class="subtitle" style="margin-bottom:0;">
+          So before Valentine’s day gets busy… I just want you to read this and smile.
+        </p>
+      </div>
+
+      <div class="grid" id="photoGrid">
+        <div class="pic"><img alt="Photo 1" src="photos/photo_1.jpg"></div>
+        <div class="pic"><img alt="Photo 2" src="photos/photo_2.jpg"></div>
+        <div class="pic"><img alt="Photo 3" src="photos/photo_3.jpg"></div>
+        <div class="pic"><img alt="Photo 4" src="photos/photo_4.jpg"></div>
+        <div class="pic"><img alt="Photo 5" src="photos/photo_5.jpg"></div>
+        <div class="pic"><img alt="Photo 6" src="photos/photo_6.jpg"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Side panel -->
+    <aside class="side">
+      <div class="mini">
+        <h2>⏳ Countdown</h2>
+        <p class="small">Counting down to 14th Feb… because I’m actually excited about you.</p>
+
+        <div class="countdown" aria-label="Countdown">
+          <div class="timebox"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+          <div class="timebox"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+          <div class="timebox"><div class="num" id="m">--</div><div class="lbl">Minutes</div></div>
+          <div class="timebox"><div class="num" id="s">--</div><div class="lbl">Seconds</div></div>
+        </div>
+      </div>
+
+      <div class="mini">
+        <h2>💗 A few reasons</h2>
+        <ul class="reasons">
+          <li>You’re strong, even when you don’t feel like it.</li>
+          <li>You’re beautiful, but your energy is what really gets me.</li>
+          <li>You care deeply, and you still protect your peace.</li>
+          <li>You make love feel safe and steady.</li>
+        </ul>
+      </div>
+
+      <div class="mini question">
+        <h2>💘 Final question</h2>
+        <p class="bigQ">So… will you be my Valentine?</p>
+
+        <div class="btnrow">
+          <button class="yes" id="yesBtn">Yes 💚</button>
+          <button class="no" id="noBtn">No 😅</button>
+        </div>
+
+        <p class="small">Be serious… choose well 😌</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modalCard">
+      <button class="close" id="closeBtn" aria-label="Close">✕</button>
+
+      <div class="modalInner">
+        <div class="tag">✅ It’s official</div>
+        <h2 class="big" id="modalTitle">Yesss 😭💘</h2>
+
+        <p class="msg" id="modalMsg">
+          You just made my day. Thank you for choosing me.
+          I’m choosing you too, today and every day.
+        </p>
+
+        <div class="confetti" id="confetti">🎉 💖 🎉 💖 🎉 💖 🎉</div>
+
+        <div class="dateCard">
+          <h3>Our Valentine plan ❤️</h3>
+          <p id="planText">Dinner + laughs + pictures + a slow walk… just us.</p>
+        </div>
+
+        <p class="msg" style="margin-top:12px;">
+          Now screenshot this and send it to me 😄
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= EDIT THESE ONLY =======
+    const herName = "Bilha";
+    const yourName = "Collins";
+    const valentinesDateLocal = "2026-02-14T00:00:00"; // local phone time
+    const planLine = "Dinner + laughs + pictures + a slow walk… just us.";
+    // ===============================
+
+    // Update headline + page title
+    document.getElementById("headline").textContent = `${herName}, will you be my Valentine? 💘`;
+    document.title = `For ${herName} 💘`;
+    document.getElementById("planText").textContent = planLine;
+
+    // Countdown
+    const dEl = document.getElementById("d");
+    const hEl = document.getElementById("h");
+    const mEl = document.getElementById("m");
+    const sEl = document.getElementById("s");
+    const target = new Date(valentinesDateLocal).getTime();
+
+    function tick(){
+      const now = Date.now();
+      let diff = target - now;
+
+      if (diff <= 0){
+        dEl.textContent = "0";
+        hEl.textContent = "0";
+        mEl.textContent = "0";
+        sEl.textContent = "0";
+        return;
+      }
+
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / 86400);
+      const hours = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = sec % 60;
+
+      dEl.textContent = String(days);
+      hEl.textContent = String(hours).padStart(2, "0");
+      mEl.textContent = String(mins).padStart(2, "0");
+      sEl.textContent = String(secs).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Modal open/close
+    const modal = document.getElementById("modal");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const closeBtn = document.getElementById("closeBtn");
+
+    function openModal(){
+      document.getElementById("modalMsg").textContent =
+        `Thank you, ${herName}. I’m so happy. Now it’s official: ${yourName} + ${herName}. ❤️`;
+      modal.classList.add("show");
+    }
+
+    function closeModal(){
+      modal.classList.remove("show");
+    }
+
+    yesBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    // No button "runs away" a bit (fun, but safe)
+    function moveNo(){
+      const parent = noBtn.parentElement;
+      const maxX = Math.max(0, parent.clientWidth - noBtn.clientWidth);
+      const maxY = 110;
+      const x = Math.floor(Math.random() * (maxX + 1));
+      const y = Math.floor(Math.random() * (maxY + 1));
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", () => {
+      moveNo();
+      noBtn.textContent = "Try again 😅";
+      setTimeout(() => (noBtn.textContent = "No 😅"), 1100);
+    });
+  </script>
+</body>
+</html>
